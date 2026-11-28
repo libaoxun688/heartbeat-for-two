@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const cards = require('../src/cards.js');
 
 test('题库数量、题型和亲密挑战数量符合约定', () => {
-  assert.equal(cards.length, 660);
-  assert.equal(cards.filter((card) => card.type === 'truth').length, 360);
+  assert.equal(cards.length, 511);
+  assert.equal(cards.filter((card) => card.type === 'truth').length, 211);
   assert.equal(cards.filter((card) => card.type === 'dare').length, 300);
   assert.equal(cards.filter((card) => card.type === 'dare' && card.touch).length, 120);
 });
