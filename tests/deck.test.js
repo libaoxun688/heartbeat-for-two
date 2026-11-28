@@ -35,13 +35,13 @@ test('随机完整抽取题库不会重复，抽空时不会改变玩家或自�
   }
   assert.equal(deck.draw(cards, state, [], () => 0.37), null);
   assert.equal(state.player, 0);
-  assert.equal(state.seen.length, 500);
+  assert.equal(state.seen.length, cards.length);
 });
 
 test('跨次已看编号会被排除，题库不足时正常给出空状态', () => {
   const state = deck.freshState();
-  const remembered = cards.slice(0, 499).map((card) => card.id);
-  assert.equal(deck.draw(cards, state, remembered, () => 0).id, cards[499].id);
+  const remembered = cards.slice(0, -1).map((card) => card.id);
+  assert.equal(deck.draw(cards, state, remembered, () => 0).id, cards.at(-1).id);
   assert.equal(deck.draw(cards, state, remembered, () => 0), null);
 });
 

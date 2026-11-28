@@ -2,11 +2,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const cards = require('../src/cards.js');
 
-test('首版题库数量、题型和亲密挑战数量符合约定', () => {
-  assert.equal(cards.length, 500);
-  assert.equal(cards.filter((card) => card.type === 'truth').length, 250);
-  assert.equal(cards.filter((card) => card.type === 'dare').length, 250);
-  assert.equal(cards.filter((card) => card.type === 'dare' && card.touch).length, 90);
+test('题库数量、题型和亲密挑战数量符合约定', () => {
+  assert.equal(cards.length, 600);
+  assert.equal(cards.filter((card) => card.type === 'truth').length, 300);
+  assert.equal(cards.filter((card) => card.type === 'dare').length, 300);
+  assert.equal(cards.filter((card) => card.type === 'dare' && card.touch).length, 120);
 });
 
 test('每张卡有唯一稳定编号，文字完整且没有精确重复', () => {
