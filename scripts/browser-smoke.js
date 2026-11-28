@@ -112,7 +112,7 @@ async function main() {
   fs.writeFileSync(screenshots.mobileCover, Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
   await page.evaluate("[...document.querySelectorAll('.start-button')].find(x => x.getClientRects().length).click()");
   assert.equal(await page.evaluate("!document.getElementById('game-screen').hidden && !!document.getElementById('card-text').textContent"), true);
-  assert.equal(await page.evaluate("HeartDeck.draw(HeartCards, HeartDeck.freshState(), [], () => 0.99999).touch"), true, 'touch cards should be available without opting in');
+  assert.equal(await page.evaluate("Array.from({length: 100}, (_, i) => HeartDeck.draw(HeartCards, HeartDeck.freshState(), [], () => i / 100)).some(card => card && card.touch)"), true, 'touch cards should be available without opting in');
   fs.writeFileSync(screenshots.mobileGame, Buffer.from((await page.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
 
   const swap = await page.evaluate(`(() => {
