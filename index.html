@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211322">
+  <meta name="description" content="给两个人的随机真心话与亲密小挑战。一部手机，就能开始。">
+  <title>今晚，心动一下 · 两人游戏厅</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./src/cards.js" defer></script>
+  <script src="./src/deck.js" defer></script>
+  <script src="./src/app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow page-glow-left" aria-hidden="true"></div>
+  <div class="page-glow page-glow-right" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="#home" id="brand-home" aria-label="心动一下，返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 25.1S5.5 19.2 5.5 11.9c0-4.4 5.6-7.4 10.5-2.1 4.9-5.3 10.5-2.3 10.5 2.1C26.5 19.2 16 25.1 16 25.1Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy"><strong>心动一下</strong><small>JUST THE TWO OF US</small></span>
+      </a>
+      <button class="icon-button" type="button" id="info-open" aria-label="玩法与隐私">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4"/><path d="M12 11v5M12 7.8v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <main id="main-content">
+      <section class="screen cover-screen" id="cover-screen" aria-labelledby="cover-title">
+        <div class="cover-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>A LITTLE GAME FOR TWO</p>
+          <h1 id="cover-title">今晚，<br><em>心动一下。</em></h1>
+          <p class="cover-description">给两个人的一点好奇心。<br>一部手机，抽一张卡，看看今晚会发生什么。</p>
+          <div class="cover-action-desktop">
+            <button class="button button-primary start-button" type="button">开始游戏 <span aria-hidden="true">✳</span></button>
+            <p class="button-caption">不用准备，坐在一起就好</p>
+          </div>
+        </div>
+
+        <div class="cover-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span>
+          <span class="art-caption art-caption-left">A LITTLE<br>BIT CLOSER</span>
+          <span class="art-caption art-caption-right">MADE FOR<br>YOU &amp; ME</span>
+          <div class="art-card art-card-back"><span>TRUTH OR DARE</span><i>✳</i><small>01 / FOR TWO</small></div>
+          <div class="art-card art-card-front">
+            <div class="art-card-top"><span>FOR TWO</span><span>NO. 01</span></div>
+            <div class="art-hearts">
+              <svg viewBox="0 0 160 150" fill="none"><path d="M70 121S16 91 16 51C16 27 47 14 70 42 93 14 124 27 124 51c0 40-54 70-54 70Z" fill="currentColor"/><path d="M98 131s-43-24-43-56c0-19 24-30 43-8 19-22 43-11 43 8 0 32-43 56-43 56Z" fill="#F5A695" stroke="#FCE9DB" stroke-width="2"/></svg>
+            </div>
+            <div class="art-card-bottom"><span>真心话</span><span>&amp;</span><span>小挑战</span></div>
+          </div>
+          <span class="art-small-heart">♥</span>
+        </div>
+
+        <div class="cover-action-mobile">
+          <button class="button button-primary start-button" type="button">开始游戏 <span aria-hidden="true">✳</span></button>
+          <p class="button-caption">不用准备，坐在一起就好</p>
+        </div>
+        <div class="cover-foot"><span>01 / 真心话或挑战</span><span>两个人的游戏时间 <span aria-hidden="true">✳</span></span></div>
+      </section>
+
+      <section class="screen game-screen" id="game-screen" aria-labelledby="turn-heading" hidden>
+        <div class="game-copy">
+          <button class="back-button" type="button" id="back-home">返回首页</button>
+          <p class="eyebrow game-eyebrow"><span class="eyebrow-dot"></span>TRUTH OR DARE · FOR TWO</p>
+          <h1 id="turn-heading">轮到<br><em id="turn-name">第一个人。</em></h1>
+          <p class="game-intro">不用想太多，<br>先看看这一张写了什么。</p>
+          <p class="game-side-note"><span aria-hidden="true">✳</span> 两个人，一点点勇敢。</p>
+        </div>
+
+        <div class="game-play">
+          <div class="game-meta"><span id="turn-mobile">轮到第一个人</span><span id="round-label">第 01 回合</span></div>
+          <article class="prompt-card" id="prompt-card" aria-live="polite" aria-atomic="true">
+            <div class="card-top"><span class="card-kind" id="card-kind">真心话</span><span class="card-count" id="card-number">01 / FOR TWO</span></div>
+            <div class="card-content"><p class="card-tiny-label" id="card-tiny-label">A LITTLE CONFESSION</p><p class="card-text" id="card-text"></p></div>
+            <div class="card-bottom"><span>JUST BETWEEN US</span><span class="card-flower" aria-hidden="true">✳</span></div>
+          </article>
+          <p class="card-hint" id="card-hint">不用急，慢慢说给对方听。</p>
+          <div class="game-actions">
+            <button class="button button-secondary" type="button" id="swap-card"><span class="swap-icon" aria-hidden="true">✳</span> 换一张</button>
+            <button class="button button-primary" type="button" id="next-player">下一位 <span aria-hidden="true">✳</span></button>
+          </div>
+          <p class="play-note"><span aria-hidden="true">♡</span> 亲密互动，以彼此愿意为前提。</p>
+        </div>
+      </section>
+
+      <section class="screen empty-screen" id="empty-screen" aria-labelledby="empty-title" hidden>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>WHAT A GOOD TIME</p>
+        <div class="empty-heart" aria-hidden="true">♡</div>
+        <h1 id="empty-title">今晚的卡片<br><em>都见过啦。</em></h1>
+        <p>想再玩一遍吗？重新洗牌后，之前的卡片可能再次出现。</p>
+        <button class="button button-primary" type="button" id="reshuffle">重新洗牌 <span aria-hidden="true">✳</span></button>
+        <button class="plain-button" type="button" id="empty-home">返回首页</button>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>MADE FOR TWO, PLAYED TOGETHER.</span><span>© 心动一下</span></footer>
+  </div>
+
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title">
+    <div class="dialog-header"><p class="eyebrow"><span class="eyebrow-dot"></span>A LITTLE NOTE</p><button class="dialog-close" id="info-close" type="button" aria-label="关闭">×</button></div>
+    <h2 id="info-title">给你们的<br><em>小小提示。</em></h2>
+    <p>两个人轮流玩。题目随机出现，不想回答或完成时，随时换一张。</p>
+    <p>亲密互动以彼此愿意为前提；答案只需要说给对方听，网页不会记录。</p>
+    <div class="memory-setting">
+      <div><strong>记住看过的卡</strong><p>下次在这台设备上继续避开重复。只保存卡片编号，可随时关闭或清除。</p></div>
+      <button class="switch" type="button" role="switch" id="remember-switch" aria-checked="false" aria-label="记住看过的卡"><span></span></button>
+    </div>
+    <button class="clear-history" type="button" id="clear-history">清除这台设备上的记录</button>
+    <p class="storage-message" id="storage-message" aria-live="polite"></p>
+    <p class="dialog-foot">网站本身不收集回答；托管服务可能记录访问日志。</p>
+  </dialog>
+  <noscript><p class="noscript">这个小游戏需要开启 JavaScript 才能抽卡。</p></noscript>
+</body>
+</html>
