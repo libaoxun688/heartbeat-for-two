@@ -104,7 +104,7 @@ async function main() {
   await page.send('Runtime.enable');
   await page.send('Network.enable');
   await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
-  const target = `http://127.0.0.1:${port}${base}`;
+  const target = process.env.HEARTBEAT_TEST_URL || `http://127.0.0.1:${port}${base}`;
   await page.send('Page.navigate', { url: target });
   await waitFor(() => page.evaluate("document.readyState === 'complete' && !!window.HeartDeck"), 'mobile page');
 

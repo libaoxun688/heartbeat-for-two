@@ -48,7 +48,7 @@ npm test
 
 可用 `npm run audit:cards` 列出字面相似的题目，便于人工复查；相似度提示不等同于语义重复的自动判定。
 
-可选的真实浏览器检查 `npm run test:browser` 需要 Node.js 22+ 和本机 Chrome；默认使用 Windows Chrome 安装路径，也可通过 `HEARTBEAT_CHROME` 指定可执行文件。检查会在本地启动临时预览，并将截图保存到系统临时目录。
+可选的真实浏览器检查 `npm run test:browser` 需要 Node.js 22+ 和本机 Chrome；默认使用 Windows Chrome 安装路径，也可通过 `HEARTBEAT_CHROME` 指定可执行文件。检查会在本地启动临时预览，并将截图保存到系统临时目录；设置 `HEARTBEAT_TEST_URL` 也可以检查已发布的网址。
 
 项目没有运行时依赖。修改题目时，请保持每张卡独立、有意义，避免用简单替词制造近似重复；卡片编号根据题目内容生成，未改动的卡在调整顺序后仍会保持编号。
 
